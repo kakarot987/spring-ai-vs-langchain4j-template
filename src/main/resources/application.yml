@@ -1,20 +1,26 @@
-server:
-  port: ${PORT:8080}
-
-demo:
-  model: ${OPENAI_MODEL:gpt-4o-mini}
-
 spring:
   application:
-    name: spring-ai-vs-langchain4j
+    name: spring-ai-starter-template
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
       chat:
         options:
-          model: ${demo.model}
+          model: ${OPENAI_MODEL:gpt-4o-mini}
 
-# Avoid logging prompts, model output, and API keys in shared environments.
+server:
+  port: ${PORT:8080}
+
+app:
+  ai:
+    system-prompt: "You are a helpful assistant. Answer clearly and say when you are uncertain."
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
 logging:
   level:
     root: INFO
