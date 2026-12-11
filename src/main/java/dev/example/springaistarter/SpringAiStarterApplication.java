@@ -1,12 +1,11 @@
-package dev.example.aicompare;
+package dev.example.springaistarter;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class AiCompareApplication {
-
+public class SpringAiStarterApplication {
     public static void main(String[] args) {
-        SpringApplication.run(AiCompareApplication.class, args);
+        SpringApplication.run(SpringAiStarterApplication.class, args);
     }
 }
